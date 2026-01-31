@@ -52,7 +52,7 @@ exports.login = async (req, res) => {
     res.status(500).json({ message: 'Server error', error: err.message });
   }
 };
-// my nickname
+// my nickname for the dashboard
 exports.updateDashboardNickname = async (req, res) => {
   try {
     const { dashboardNickname } = req.body;
