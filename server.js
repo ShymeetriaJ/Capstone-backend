@@ -1,7 +1,6 @@
 require('dotenv').config();
 const express = require('express');
 const connectDB = require('./config/db-connection');
-const activityRoutes = require('./routes/api/activityRoutes');
 const userRoutes = require('./routes/api/userRoutes');
 const projectRoutes = require('./routes/api/projectRoutes');
 const taskRoutes = require('./routes/api/taskRoutes');
@@ -14,7 +13,8 @@ connectDB();
 app.use(express.json());
 app.use('/api/users', userRoutes);
 app.use('/api/projects', projectRoutes);
-app.use('/api', taskRoutes);
+app.use('/api/projects', taskRoutes);
+app.use('/api/activities', activityRoutes);
 
 
 app.get('/', (req, res) => {

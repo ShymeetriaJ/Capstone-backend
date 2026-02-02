@@ -4,15 +4,19 @@ const taskController = require('../../controllers/taskController');
 const authMiddleware = require('../../utils/authMiddleware');
 
 // new task
-router.post('/projects/:projectId/tasks', authMiddleware, taskController.createTask);
+router.post('/:projectId/tasks', authMiddleware, taskController.createTask);
 
 // get all my tasks
-router.get('/projects/:projectId/tasks', authMiddleware, taskController.getTasks);
+router.get('/:projectId/tasks', authMiddleware, taskController.getTasks);
 
 // update my tasks
-router.put('/tasks/:taskId', authMiddleware, taskController.updateTask);
+router.put('/:projectId/tasks/:taskId', authMiddleware, taskController.updateTask);
 
 // delete my tasks
-router.delete('/tasks/:taskId', authMiddleware, taskController.deleteTask);
+router.delete('/:projectId/tasks/:taskId', authMiddleware, taskController.deleteTask);
 
 module.exports = router;
+
+
+
+
