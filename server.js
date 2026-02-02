@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const connectDB = require('./config/db-connection');
+const activityRoutes = require('./routes/api/activityRoutes');
 const userRoutes = require('./routes/api/userRoutes');
 const projectRoutes = require('./routes/api/projectRoutes');
 const taskRoutes = require('./routes/api/taskRoutes');

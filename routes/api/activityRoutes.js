@@ -1,7 +1,15 @@
 const express = require('express');
 const router = express.Router();
-const Activity = require('../../models/Activity');
-const Project = require('../../models/Project');
-const User = require('../../models/User');
-const Task = require('../../models/Task');
+const activityController = require('../../controllers/activityController');
 const authMiddleware = require('../../utils/authMiddleware');
+
+// my recent activities
+router.get('/recent', authMiddleware, activityController.getRecentActivities);
+
+// all my activities
+router.get('/', authMiddleware, activityController.getAllActivities);
+
+// delete my old activities
+router.delete('/cleanup', authMiddleware, activityController.deleteOldActivities);
+
+module.exports = router;
