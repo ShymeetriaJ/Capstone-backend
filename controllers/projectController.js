@@ -17,7 +17,7 @@ const logActivity = async (userId, action, targetType, targetId, targetName) => 
   }
 };
 
-// Create a new project
+// create a new project
 exports.createProject = async (req, res) => {
   try {
     const { name, description, status, dueDate } = req.body;
@@ -41,7 +41,7 @@ exports.createProject = async (req, res) => {
   }
 };
 
-// Get all my projects 
+// get all my projects 
 exports.getProjects = async (req, res) => {
   try {
     
@@ -72,7 +72,7 @@ exports.getProjects = async (req, res) => {
   }
 };
 
-// Get my single project by  the ID
+// get my single project by  the ID
 exports.getProjectById = async (req, res) => {
   try {
     const project = await Project.findById(req.params.id);
